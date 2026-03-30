@@ -1,23 +1,6 @@
-import java.util.ArrayList;
-import java.util.List;
-
-// Bogie Class
-class Bogie {
-    String name;
-    int capacity;
-
-    // Constructor
-    Bogie(String name, int capacity) {
-        this.name = name;
-        this.capacity = capacity;
-    }
-
-    // toString()
-    @Override
-    public String toString() {
-        return name + " (Capacity: " + capacity + ")";
-    }
-}
+import java.util.Scanner;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
 public class TrainConsistManagementApp {
 
@@ -26,28 +9,49 @@ public class TrainConsistManagementApp {
         // Step 1: Welcome Message
         System.out.println("=== Train Consist Management App ===");
 
-        // Step 2: Create List of Bogies
-        List<Bogie> bogies = new ArrayList<>();
+        // Step 2: Take User Input
+        Scanner scanner = new Scanner(System.in);
 
-        bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 78));
-        bogies.add(new Bogie("First Class", 24));
+        System.out.print("\nEnter Train ID (format TRN-1234): ");
+        String trainId = scanner.nextLine();
 
-        // Step 3: Display Bogies
-        System.out.println("\nBogie List:");
-        for (Bogie b : bogies) {
-            System.out.println(b);
+        System.out.print("Enter Cargo Code (format PET-AB): ");
+        String cargoCode = scanner.nextLine();
+
+        // Step 3: Define Regex Patterns
+        String trainPatternStr = "TRN-\\d{4}";
+        String cargoPatternStr = "PET-[A-Z]{2}";
+
+        // Step 4: Compile Patterns
+        Pattern trainPattern = Pattern.compile(trainPatternStr);
+        Pattern cargoPattern = Pattern.compile(cargoPatternStr);
+
+        // Step 5: Create Matchers
+        Matcher trainMatcher = trainPattern.matcher(trainId);
+        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
+
+        // Step 6: Validate Inputs
+        boolean isTrainValid = trainMatcher.matches();
+        boolean isCargoValid = cargoMatcher.matches();
+
+        // Step 7: Display Results
+        System.out.println("\nValidation Results:");
+
+        if (isTrainValid) {
+            System.out.println("Train ID is VALID");
+        } else {
+            System.out.println("Train ID is INVALID");
         }
 
-        // Step 4: Calculate Total Capacity using Stream
-        int totalCapacity = bogies.stream()
-                .map(b -> b.capacity)           // extract capacity
-                .reduce(0, Integer::sum);       // sum all values
+        if (isCargoValid) {
+            System.out.println("Cargo Code is VALID");
+        } else {
+            System.out.println("Cargo Code is INVALID");
+        }
 
-        // Step 5: Display Total Capacity
-        System.out.println("\nTotal Seating Capacity: " + totalCapacity);
-
-        // Step 6: Program continues
+        // Step 8: Program continues
         System.out.println("\nSystem ready for further operations.");
+
+        scanner.close();
     }
 }
