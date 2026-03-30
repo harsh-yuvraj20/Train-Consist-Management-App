@@ -1,4 +1,4 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
 
 public class TrainConsistManagementApp {
 
@@ -7,37 +7,26 @@ public class TrainConsistManagementApp {
         // Step 1: Welcome Message
         System.out.println("=== Train Consist Management App ===");
 
-        // Step 2: Initialize LinkedList for train consist
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // Step 2: Initialize LinkedHashSet for train formation
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
 
-        // Step 3: Add bogies
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
+        // Step 3: Add bogies (insertion order maintained)
+        System.out.println("\nAdding bogies to train...");
 
-        System.out.println("\nInitial Train Consist:");
-        System.out.println(trainConsist);
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        // Step 4: Insert Pantry Car at position 2
-        trainConsist.add(2, "Pantry Car");
+        // Step 4: Attempt to add duplicate
+        System.out.println("\nAttempting to add duplicate bogie: Sleeper");
+        trainFormation.add("Sleeper"); // duplicate (ignored automatically)
 
-        System.out.println("\nAfter inserting Pantry Car at position 2:");
-        System.out.println(trainConsist);
+        // Step 5: Display final formation
+        System.out.println("\nFinal Train Formation (Insertion Order Preserved, No Duplicates):");
+        System.out.println(trainFormation);
 
-        // Step 5: Remove first and last bogie
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
-
-        System.out.println("\nAfter removing first and last bogie:");
-        System.out.println(trainConsist);
-
-        // Step 6: Final Output
-        System.out.println("\nFinal ordered train consist:");
-        System.out.println(trainConsist);
-
-        // Step 7: Program continues
+        // Step 6: Program continues
         System.out.println("\nSystem ready for further operations.");
     }
 }
