@@ -1,5 +1,4 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
 
 public class TrainConsistManagementApp {
 
@@ -8,23 +7,37 @@ public class TrainConsistManagementApp {
         // Step 1: Welcome Message
         System.out.println("=== Train Consist Management App ===");
 
-        // Step 2: Initialize HashSet for Bogie IDs
-        Set<String> bogieIds = new HashSet<>();
+        // Step 2: Initialize LinkedList for train consist
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        // Step 3: Add Bogie IDs (including duplicates)
-        System.out.println("\nAdding bogie IDs...");
+        // Step 3: Add bogies
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
-        bogieIds.add("BG101");
-        bogieIds.add("BG102");
-        bogieIds.add("BG103");
-        bogieIds.add("BG101"); // duplicate
-        bogieIds.add("BG102"); // duplicate
+        System.out.println("\nInitial Train Consist:");
+        System.out.println(trainConsist);
 
-        // Step 4: Display Unique Bogie IDs
-        System.out.println("\nUnique Bogie IDs (duplicates removed automatically):");
-        System.out.println(bogieIds);
+        // Step 4: Insert Pantry Car at position 2
+        trainConsist.add(2, "Pantry Car");
 
-        // Step 5: Program Continues
+        System.out.println("\nAfter inserting Pantry Car at position 2:");
+        System.out.println(trainConsist);
+
+        // Step 5: Remove first and last bogie
+        trainConsist.removeFirst();
+        trainConsist.removeLast();
+
+        System.out.println("\nAfter removing first and last bogie:");
+        System.out.println(trainConsist);
+
+        // Step 6: Final Output
+        System.out.println("\nFinal ordered train consist:");
+        System.out.println(trainConsist);
+
+        // Step 7: Program continues
         System.out.println("\nSystem ready for further operations.");
     }
 }
