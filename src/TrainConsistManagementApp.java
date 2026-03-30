@@ -5,19 +5,33 @@ public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        // Step 1: Welcome Message
         System.out.println("=== Train Consist Management App ===");
 
-        // Step 2: Initialize Train Consist (Dynamic Structure)
-        List<String> trainConsist = new ArrayList<>();
+        // Initialize ArrayList for passenger bogies
+        List<String> passengerBogies = new ArrayList<>();
 
-        // Step 3: Confirmation Message
-        System.out.println("Train consist initialized successfully.");
+        // Add bogies
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
 
-        // Step 4: Display Initial Bogie Count
-        System.out.println("Initial number of bogies: " + trainConsist.size());
+        // Display after insertion
+        System.out.println("Passenger bogies after addition:");
+        System.out.println(passengerBogies);
 
-        // Step 5: Continue Program
-        System.out.println("System ready for further operations.");
+        // Remove a bogie
+        passengerBogies.remove("AC Chair");
+        System.out.println("After removing AC Chair:");
+        System.out.println(passengerBogies);
+
+        // Check existence
+        boolean exists = passengerBogies.contains("Sleeper");
+        System.out.println("Does Sleeper exist? " + exists);
+
+        // Final list
+        System.out.println("Final passenger bogie list:");
+        System.out.println(passengerBogies);
+
+        System.out.println("Program continues...");
     }
 }
