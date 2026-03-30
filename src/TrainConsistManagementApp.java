@@ -1,8 +1,8 @@
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
-// Bogie Class (Custom Object)
+// Bogie Class (same as UC7)
 class Bogie {
     String name;
     int capacity;
@@ -30,27 +30,28 @@ public class TrainConsistManagementApp {
         // Step 2: Create List of Bogies
         List<Bogie> bogies = new ArrayList<>();
 
-        // Step 3: Add Bogie Objects
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 78));
         bogies.add(new Bogie("First Class", 24));
 
-        // Step 4: Display before sorting
-        System.out.println("\nBogies before sorting:");
+        // Step 3: Display Original List
+        System.out.println("\nAll Bogies:");
         for (Bogie b : bogies) {
             System.out.println(b);
         }
 
-        // Step 5: Sort using Comparator (by capacity)
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        // Step 4: Apply Stream Filter (capacity > 60)
+        List<Bogie> filteredBogies = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
-        // Step 6: Display after sorting
-        System.out.println("\nBogies sorted by capacity:");
-        for (Bogie b : bogies) {
+        // Step 5: Display Filtered Bogies
+        System.out.println("\nFiltered Bogies (Capacity > 60):");
+        for (Bogie b : filteredBogies) {
             System.out.println(b);
         }
 
-        // Step 7: Program continues
+        // Step 6: Program continues
         System.out.println("\nSystem ready for further operations.");
     }
 }
