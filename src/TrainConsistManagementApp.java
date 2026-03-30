@@ -1,8 +1,9 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
-// Bogie Class (same as UC7)
+// Bogie Class
 class Bogie {
     String name;
     int capacity;
@@ -13,7 +14,12 @@ class Bogie {
         this.capacity = capacity;
     }
 
-    // toString() for clean output
+    // Getter for grouping
+    public String getName() {
+        return name;
+    }
+
+    // toString()
     @Override
     public String toString() {
         return name + " (Capacity: " + capacity + ")";
@@ -32,7 +38,9 @@ public class TrainConsistManagementApp {
 
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 78));
+        bogies.add(new Bogie("Sleeper", 70));      // duplicate type
         bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("AC Chair", 75));     // duplicate type
 
         // Step 3: Display Original List
         System.out.println("\nAll Bogies:");
@@ -40,15 +48,18 @@ public class TrainConsistManagementApp {
             System.out.println(b);
         }
 
-        // Step 4: Apply Stream Filter (capacity > 60)
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
+        // Step 4: Group Bogies by Type (name)
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.getName()));
 
-        // Step 5: Display Filtered Bogies
-        System.out.println("\nFiltered Bogies (Capacity > 60):");
-        for (Bogie b : filteredBogies) {
-            System.out.println(b);
+        // Step 5: Display Grouped Result
+        System.out.println("\nGrouped Bogies by Type:");
+
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println("\nType: " + entry.getKey());
+            for (Bogie b : entry.getValue()) {
+                System.out.println("  " + b);
+            }
         }
 
         // Step 6: Program continues
