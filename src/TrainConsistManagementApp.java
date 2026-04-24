@@ -1,40 +1,66 @@
-// UC18: Linear Search for Bogie ID (Array-Based Searching)
+// UC19: Binary Search for Bogie ID (Optimized Searching)
+
+import java.util.Arrays;
 
 public class TrainConsistManagementApp {
 
-    // Method to perform Linear Search
-    public static boolean linearSearch(String[] bogieIds, String searchKey) {
+    // Binary Search method
+    public static boolean binarySearch(String[] bogieIds, String key) {
 
-        // Traverse array sequentially
-        for (int i = 0; i < bogieIds.length; i++) {
+        int low = 0;
+        int high = bogieIds.length - 1;
 
-            // Compare using equals()
-            if (bogieIds[i].equals(searchKey)) {
-                System.out.println("Bogie ID found at position: " + i);
-                return true; // Early termination
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            int result = bogieIds[mid].compareTo(key);
+
+            // Match found
+            if (result == 0) {
+                System.out.println("Bogie ID found at index: " + mid);
+                return true;
+            }
+
+            // Search left half
+            if (result > 0) {
+                high = mid - 1;
+            }
+            // Search right half
+            else {
+                low = mid + 1;
             }
         }
 
-        // If not found
         return false;
     }
 
     public static void main(String[] args) {
 
-        // Array of bogie IDs (unsorted)
-        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        // Unsorted input (to demonstrate requirement handling)
+        String[] bogieIds = {
+                "BG309", "BG101", "BG550", "BG205", "BG412"
+        };
 
-        // Search key (you can change this for testing)
-        String searchKey = "BG309";
+        String searchKey = "BG205";
 
-        System.out.println("Searching for Bogie ID: " + searchKey);
+        System.out.println("Original Array:");
+        System.out.println(Arrays.toString(bogieIds));
 
-        // Perform search
-        boolean found = linearSearch(bogieIds, searchKey);
+        // Step 1: Sort before binary search (IMPORTANT)
+        Arrays.sort(bogieIds);
 
-        // Display result
+        System.out.println("\nSorted Array:");
+        System.out.println(Arrays.toString(bogieIds));
+
+        System.out.println("\nSearching for: " + searchKey);
+
+        // Step 2: Binary Search
+        boolean found = binarySearch(bogieIds, searchKey);
+
+        // Step 3: Result
         if (found) {
-            System.out.println("Result: Bogie exists in the train consist.");
+            System.out.println("Result: Bogie exists in the system.");
         } else {
             System.out.println("Result: Bogie NOT found.");
         }
