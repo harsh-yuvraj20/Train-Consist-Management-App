@@ -1,30 +1,68 @@
-import java.util.HashSet;
-import java.util.Set;
+// UC15: Safe Cargo Assignment Using try-catch-finally
 
+// Custom Runtime Exception
+class CargoSafetyException extends RuntimeException {
+    public CargoSafetyException(String message) {
+        super(message);
+    }
+}
+
+// GoodsBogie Class
+class GoodsBogie {
+    private String shape;   // Rectangular or Cylindrical
+    private String cargo;   // Assigned cargo
+
+    public GoodsBogie(String shape) {
+        this.shape = shape;
+    }
+
+    public void assignCargo(String cargoType) {
+        try {
+            System.out.println("Attempting to assign cargo: " + cargoType);
+
+            // Validation: Unsafe condition
+            if (shape.equalsIgnoreCase("Rectangular") &&
+                    cargoType.equalsIgnoreCase("Petroleum")) {
+
+                throw new CargoSafetyException(
+                        "Unsafe cargo assignment! Petroleum cannot be loaded into a Rectangular bogie."
+                );
+            }
+
+            // Safe assignment
+            this.cargo = cargoType;
+            System.out.println("Cargo assigned successfully: " + cargo);
+
+        } catch (CargoSafetyException e) {
+            // Handle exception gracefully
+            System.out.println("Error: " + e.getMessage());
+
+        } finally {
+            // Always executes
+            System.out.println("Cargo assignment attempt completed.\n");
+        }
+    }
+
+    public String getCargo() {
+        return cargo;
+    }
+}
+
+// Main Class
 public class TrainConsistManagementApp {
-
     public static void main(String[] args) {
 
-        // Step 1: Welcome Message
-        System.out.println("=== Train Consist Management App ===");
+        // Safe assignment
+        GoodsBogie bogie1 = new GoodsBogie("Cylindrical");
+        bogie1.assignCargo("Petroleum");
 
-        // Step 2: Initialize HashSet for Bogie IDs
-        Set<String> bogieIds = new HashSet<>();
+        // Unsafe assignment
+        GoodsBogie bogie2 = new GoodsBogie("Rectangular");
+        bogie2.assignCargo("Petroleum");
 
-        // Step 3: Add Bogie IDs (including duplicates)
-        System.out.println("\nAdding bogie IDs...");
+        // Continue after exception
+        bogie2.assignCargo("Coal");
 
-        bogieIds.add("BG101");
-        bogieIds.add("BG102");
-        bogieIds.add("BG103");
-        bogieIds.add("BG101"); // duplicate
-        bogieIds.add("BG102"); // duplicate
-
-        // Step 4: Display Unique Bogie IDs
-        System.out.println("\nUnique Bogie IDs (duplicates removed automatically):");
-        System.out.println(bogieIds);
-
-        // Step 5: Program Continues
-        System.out.println("\nSystem ready for further operations.");
+        System.out.println("Program continues running safely...");
     }
 }
