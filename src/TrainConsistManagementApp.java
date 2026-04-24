@@ -1,34 +1,21 @@
-// UC19: Binary Search for Bogie ID (Optimized Searching)
-
-import java.util.Arrays;
+// UC20: Exception Handling During Search Operations
 
 public class TrainConsistManagementApp {
 
-    // Binary Search method
-    public static boolean binarySearch(String[] bogieIds, String key) {
+    // Method to search bogie ID with validation
+    public static boolean searchBogie(String[] bogies, String key) {
 
-        int low = 0;
-        int high = bogieIds.length - 1;
+        // 🔴 Step 1: State validation (Fail-fast principle)
+        if (bogies == null || bogies.length == 0) {
+            throw new IllegalStateException("Search cannot be performed: No bogies available in the train.");
+        }
 
-        while (low <= high) {
+        // 🔵 Step 2: Linear search after validation
+        for (int i = 0; i < bogies.length; i++) {
 
-            int mid = (low + high) / 2;
-
-            int result = bogieIds[mid].compareTo(key);
-
-            // Match found
-            if (result == 0) {
-                System.out.println("Bogie ID found at index: " + mid);
+            if (bogies[i].equals(key)) {
+                System.out.println("Bogie found at index: " + i);
                 return true;
-            }
-
-            // Search left half
-            if (result > 0) {
-                high = mid - 1;
-            }
-            // Search right half
-            else {
-                low = mid + 1;
             }
         }
 
@@ -37,34 +24,42 @@ public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        // Unsorted input (to demonstrate requirement handling)
-        String[] bogieIds = {
-                "BG309", "BG101", "BG550", "BG205", "BG412"
-        };
+        // Case 1: Empty bogie list (to show exception handling)
+        String[] emptyBogies = {};
+
+        // Case 2: Valid bogie list
+        String[] bogies = {"BG101", "BG205", "BG309"};
 
         String searchKey = "BG205";
 
-        System.out.println("Original Array:");
-        System.out.println(Arrays.toString(bogieIds));
+        System.out.println("=== UC20: Exception Handling During Search ===\n");
 
-        // Step 1: Sort before binary search (IMPORTANT)
-        Arrays.sort(bogieIds);
-
-        System.out.println("\nSorted Array:");
-        System.out.println(Arrays.toString(bogieIds));
-
-        System.out.println("\nSearching for: " + searchKey);
-
-        // Step 2: Binary Search
-        boolean found = binarySearch(bogieIds, searchKey);
-
-        // Step 3: Result
-        if (found) {
-            System.out.println("Result: Bogie exists in the system.");
-        } else {
-            System.out.println("Result: Bogie NOT found.");
+        // 🔴 Test 1: Empty array case (exception expected)
+        try {
+            System.out.println("Searching in empty train...");
+            searchBogie(emptyBogies, searchKey);
+        } catch (IllegalStateException e) {
+            System.out.println("Exception: " + e.getMessage());
         }
 
-        System.out.println("Program continues successfully...");
+        System.out.println("\n-----------------------------------\n");
+
+        // 🟢 Test 2: Valid search case
+        try {
+            System.out.println("Searching in active train...");
+
+            boolean result = searchBogie(bogies, searchKey);
+
+            if (result) {
+                System.out.println("Result: Bogie exists in train consist.");
+            } else {
+                System.out.println("Result: Bogie NOT found.");
+            }
+
+        } catch (IllegalStateException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+
+        System.out.println("\nProgram continues safely...");
     }
 }
